@@ -17,6 +17,5 @@ The recommended environment is the MATLAB application
 ### How do you run programs in that language?
 Opening a .m script or .mlx live script in the Editor and pressing Run 
 ### How do you write comments in your language?
-Single line comments begin with a percent sign
-% like this
+Single line comments begin with a percent sign (%)
 Multi-line comments use %{ to start and %} to close it
