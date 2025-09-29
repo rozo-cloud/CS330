@@ -1,4 +1,55 @@
 # PLP Assignement
+## PLP 2: Data types and Naming
+### Keywords or reserved words?
+Yes, same ones as C and C++. https://www.mathworks.com/help/rtw/ug/reserved-keywords.html
+
+### Naming requirements for variables?
+Must start with a letter. Can contain letters, digits, and underscores but not start with a number or symbol. Same community standards for lowercase with underscores or camelCase
+
+### Statically or dynamically typed?
+MATLAB is dynamically typed. You don’t declare variable types in advance, it's assigned at runtime
+
+### Strongly or weakly typed?
+Weakly typed
+
+### Explicitly or implicitly typed?
+Implicitly typed, you don’t declare variables explicitly (e.g. x = 5 automatically makes x a double)
+
+### Mutable vs immutable?
+Most MATLAB variables (arrays, matrices, strings, etc.) are mutable. But you can define properties that are immutable within classes. https://www.mathworks.com/help/matlab/matlab_oop/mutable-and-immutable-properties.html
+
+### Operators for each data type?
+Numeric: + - * / ^ 
+
+Strings: concatenation with [ ] or +, comparison (==)
+
+Boolean (logical): & | ~ 
+
+Dictionaries: dictionary, containers.Map
+
+https://www.mathworks.com/help/matlab/matlab_prog/matlab-operators-and-special-characters.html
+
+### Mixed type operations?
+Yes, some are allowed.
+
+e.g. x = "5" + 6 prints "56" (to actually add numerically, use str2double("5") + 6)
+
+### Binding of identifiers and operators?
+Variables are bound at runtime when assigned.
+
+### Limitations
+MATLAB defaults to double precision floats unless specified.
+
+Regular arrays must store the same type, but cell arrays can hold mixed types.
+
+Must explicitly convert incompatible types (ex. string to double using str2double). https://www.mathworks.com/help/stateflow/ref/str2double.html
+
+
+### Built-in complex data types?
+Yes, complex numbers (e.g., 3 + 4i), cell arrays (store mixed types), containers.Map (dictionary/map equivalent), etc.
+
+
+
 ## PLP 1: Language overview and setup
 
 ### What is the name of your language?
