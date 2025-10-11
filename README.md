@@ -1,4 +1,35 @@
 # PLP Assignement
+## PLP 3: Selection, Loops and Conditionals
+### Boolen values
+MATLAB represents boolean values using the logical data type, true and false (logical 1 and 0)
+
+https://www.mathworks.com/help/matlab/logical-operations.html
+### Conditional statements
+if, elseif (not elif!), else, switch, case, otherwise. They all end with 'end'
+
+https://www.mathworks.com/help/matlab/ref/if.html?searchHighlight=elseif&s_tid=srchtitle_support_results_1_elseif
+
+https://www.mathworks.com/help/matlab/ref/switch.html
+### Delimiting blocks
+Control blocks are terminated with end
+
+### Short-circuit evaluations
+MATLAB supports short-circuit logical operators && and ||. They evaluate the right-hand side only if necessary. Use & and | for element-wise logical operations (both sides always evaluated)
+
+https://www.mathworks.com/help/matlab/ref/shortcircuitand.html
+
+### Dangling else problem
+else pairs with the nearest unmatched if (so the usual "dangling else" rule applies), using elseif avoids ambiguity and the end keywords make the structure explicit
+
+https://www.mathworks.com/help/matlab/ref/if.html
+
+### Switch/case statements
+MATLAB tests cases until one matches, executes that block, then exits the switch (there is no fall-through and you don't use break to exit cases). otherwise is the default branch. continue is a loop control keyword (used inside loops) and does not make switch evaluate all cases
+
+https://www.mathworks.com/help/matlab/ref/switch.html
+
+
+
 ## PLP 2: Data types and Naming
 ### Keywords or reserved words?
 Yes, same ones as C and C++. https://www.mathworks.com/help/rtw/ug/reserved-keywords.html
