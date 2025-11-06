@@ -1,4 +1,83 @@
 # PLP Assignement
+## PLP 4: Functions
+### Syntax for declaring a function
+To declare functions in Matlab, use the function keyword
+- With outputs: function [out1,out2] = nameOfFunction(in1,in2)
+- Single output (brackets optional): function out = nameOfFunction(in)
+- No outputs: function nameOfFunction(in) or function [] = nameOfFunction(x)
+
+The function line must be the first executable line in a function file.
+
+Sources: https://www.mathworks.com/help/matlab/ref/function.html?s_tid=srchtitle_site_search_1_function
+https://www.mathworks.com/help/matlab/matlab_prog/create-functions-in-files.html
+
+### Rules about where the function must be placed in the file
+In Matlab, when you create a function file (an .m file that starts with a function definition), the file name must match the name of the first (called 'primary') function in that file. If the names don’t match, Matlab will treat the file name as the function name and you may get errors or confusion. If your file starts with regular code and then local functions, Matlab treats it as a script and not a function file. You have to make sure the script file does not have the same name as any local function inside it in this case.
+
+Sources: https://www.mathworks.com/help/matlab/ref/function.html
+https://www.mathworks.com/matlabcentral/answers/396964-why-the-function-file-should-have-the-same-name-as-the-first-function-in-the-file
+
+
+### Recursive functions
+Matlab does support functions calling themselves. See functions.m for examples.
+
+Source: https://www.mathworks.com/help/coder/ug/code-generation-for-recursive-functions.html
+
+### Accepting multiple parameters. Can they be of different data types?
+Yes. Functions accept multiple input arguments (e.g. functionName(a,b,c) ). Matlab is dynamically typed, so different input types are allowed (numbers, strings, arrays, etc)
+
+### Returning multiple values at the same time. How is that implemented? 
+Matlab does support multiple output arguments. Here's an example:
+```
+% function to return two outputs
+function [x, y] = subFunTest(a, b)
+    x = a + b;
+    y = a * b;
+end
+
+% call function with two outputs
+[sumResult, productResult] = subFunTest(3, 5);
+% sumResult = 8, productResult = 15
+
+% if you call with only one output:
+onlyOne = subFunTest(3, 5);
+% then onlyOne gets the value of x (in this case 8), and y is ignored
+```
+
+Source: https://www.mathworks.com/matlabcentral/answers/499692-how-to-get-multiple-outputs-from-a-function
+
+### Pass-by-reference or pass-by-value
+Matlab treats input arguments in functions as if by value in the sense that changes to the input variable inside the function do not affect the caller’s variable. However, for performance reasons Matlab uses a “copy-on-write” mechanism, so the actual data isn’t duplicated immediately when passed. Only when you modify it inside the function does Matlab make a copy.
+
+Sources:https://www.mathworks.com/matlabcentral/answers/96960-does-matlab-pass-parameters-using-call-by-value-or-call-by-reference
+https://www.mathworks.com/matlabcentral/answers/450892-passing-by-reference-vs-value
+
+### Where are the arguments, parameters and local variables stored?
+When you call a function, arguments are placed in the function workspace (a separate memory area from the caller). Local variables also live in that function workspace. When the function finishes, that workspace is cleared (unless variables are returned).
+
+For large arrays/data, Matlab uses shared memory until modification (copy‐on‐write I mentioned before) so you don’t necessarily get a full copy at the call
+
+Source: https://www.mathworks.com/help/matlab/matlab_prog/avoid-unnecessary-copies-of-data.html
+
+### Scoping rules (visibility and lifetime of variables)
+- Variables defined inside a function are local to that function and are cleared when the function finishes (unless returned). 
+- Variables in the caller’s workspace are not visible inside the function. 
+- Nested functions can see and use variables from their parent function’s workspace.
+
+Here's an useful resource to determine the scope of your variables in Matlab: https://www.mathworks.com/help/matlab/matlab_prog/check-variable-scope-in-editor.html
+
+### Are side-effects possible? Are there guard rails against side-effects?
+Yes, side effects are possible. Modifying files or global variables can cause side-effects. Using 'global' or 'assignin' can alter workspace (but maybe avoid these for clean code).
+
+Source: https://www.mathworks.com/help/matlab/matlab_prog/avoid-unnecessary-copies-of-data.html#mw_21a6b4df-b3e5-487e-8fbc-84407d9ba778
+### Where are local variable values stored? 
+Local variables are stored on the stack
+
+Source: https://www.mathworks.com/help/coder/ug/stack-allocation-and-performance.html
+
+### Other important aspects to know
+- Copy-on-write: MATLAB delays copying large data when you pass it to functions until you modify it. This improves performance
+
 ## PLP 3: Selection, Loops and Conditionals
 ### Boolen values
 MATLAB represents boolean values using the logical data type, true and false (logical 1 and 0)
