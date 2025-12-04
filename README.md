@@ -1,4 +1,40 @@
 # PLP Assignement
+## PLP 5: Classes and Inheritance
+### Objects
+Modern MATLAB supports full object-oriented programming with classdef definitions. Classes can have properties, methods, events, etc. You create objects by calling the class constructor (a method with the same name as the class)
+
+Sources: https://www.mathworks.com/help/matlab/matlab_oop/create-a-simple-class.html
+https://www.mathworks.com/help/matlab/object-oriented-programming-in-matlab.html
+
+### Naming conventions
+It uses the same naming conventions as other languages, such as: class names using CamelCase or Capitalized, and property and method names using lowerCamelCase or lower_case 
+
+### Standard methods
+MATLAB doesn't have one universal required method like Java's toString(), but it does have several standard method names that many classes are expected to implement because MATLAB calls them automatically. Some are: 
+- disp / display: MATLAB automatically calls these when you type an object’s name in the command window. This is the closest equivalent to toString() 
+- eq, lt, gt, etc: operator methods that let objects define what ==, <, >, +, etc.
+
+### How does inheritance work?
+To make a subclass that inherits properties and methods from SuperClass, use: 
+```
+classdef SubClass < SuperClass 
+```
+When inheriting from multiple classes, use the & character to indicate the combination of the superclasses:
+```
+classdef ClassName < SuperClass1 & SuperClass2
+```
+
+Source: https://www.mathworks.com/help/matlab/matlab_oop/subclass-syntax.html
+
+### How are method-name conflicts / overloading resolved?
+When a subclass inherits from a superclass, MATLAB looks for methods in a specific order. If the subclass defines a method with the same name as one in the parent class, the subclass version always wins (this is just normal method overriding). If several superclasses are listed using multiple inheritance, MATLAB requires that the inherited methods don't conflict. If two parent classes define the same method name and MATLAB can’t tell which one you mean, it gives an error and forces you to resolve the conflict by writing your own version in the subclass. This ensures that MATLAB never guesses or uses an ambiguous method
+
+
+### Anything else important about MATLAB objects & inheritance?
+- There are value classes (default) and handle classes (< handle). Handle classes have reference semantics (modifying inside methods changes the same object reference), whereas value classes behave more like structs (methods that modify must return the modified object). This is one of the most important practical differences when designing classes
+- You can customize how MATLAB displays objects in the command window by overriding display/disp (see: https://www.mathworks.com/help/matlab/matlab_oop/custom-display-interface.html)
+
+
 ## PLP 4: Functions
 ### Syntax for declaring a function
 To declare functions in Matlab, use the function keyword
